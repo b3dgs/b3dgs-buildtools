@@ -8,7 +8,7 @@
     <version>3.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>B3DGS Build Tools</name>
-    <description>B3DGS Build Tools</description>
+    <description>Checkstyle rules, license header and Eclipse settings shared by the B3DGS projects</description>
     <url>https://github.com/b3dgs/b3dgs-buildtools</url>
     <organization>
         <name>Byron 3D Games Studio</name>
@@ -36,7 +36,7 @@
         </developer>
     </developers>
     <scm>
-        <url>https://github.com/b3dgs/b3dgs</url>
+        <url>https://github.com/b3dgs/b3dgs-buildtools</url>
         <connection>scm:git:git@github.com:b3dgs/b3dgs-buildtools.git</connection>
         <developerConnection>scm:git:git@github.com:b3dgs/b3dgs-buildtools.git</developerConnection>
         <tag>HEAD</tag>
@@ -48,63 +48,21 @@
         </snapshotRepository>
     </distributionManagement>
     <properties>
-        <maven-minimum.version>3.0</maven-minimum.version>
-        <encoding.type>UTF-8</encoding.type>
-        <jdk.version>21</jdk.version>
-        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <!-- Plugins of the jar lifecycle: this project holds resources only, no Java source. -->
         <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
-        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
-        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
-        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
         <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
-        <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-        <maven-gpg.version>3.2.8</maven-gpg.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+        <!-- Plugins of the profiles. -->
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
         <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
-        <maven.compiler.release>${jdk.version}</maven.compiler.release>
-        <maven.resources.overwrite>false</maven.resources.overwrite>
-        <project.build.sourceEncoding>${encoding.type}</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>${encoding.type}</project.reporting.outputEncoding>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
-    <repositories>
-        <repository>
-            <id>central</id>
-            <name>Maven Repository</name>
-            <layout>default</layout>
-            <url>https://repo1.maven.org/maven2</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>snapshots</id>
-            <name>Snapshot Repository</name>
-            <url>https://central.sonatype.com/repository/maven-snapshots</url>
-            <snapshots>
-                <enabled>true</enabled>
-                <updatePolicy>always</updatePolicy>
-            </snapshots>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>central-plugins</id>
-            <name>Releases Plugin Repository</name>
-            <url>https://repo1.maven.org/maven2</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-        <pluginRepository>
-            <id>snapshots-plugins</id>
-            <name>Snapshot Plugin Repository</name>
-            <url>https://central.sonatype.com/repository/maven-snapshots</url>
-            <snapshots>
-                <enabled>true</enabled>
-                <updatePolicy>always</updatePolicy>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
     <build>
         <pluginManagement>
             <plugins>
@@ -115,25 +73,18 @@
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>${maven-compiler-plugin.version}</version>
-                    <configuration>
-                        <release>${jdk.version}</release>
-                        <encoding>${encoding.type}</encoding>
-                        <showDeprecation>true</showDeprecation>
-                        <showWarnings>true</showWarnings>
-                        <fork>true</fork>
-                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-deploy-plugin</artifactId>
-                    <version>${maven-deploy-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-install-plugin</artifactId>
-                    <version>${maven-install-plugin.version}</version>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -142,18 +93,18 @@
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-release-plugin</artifactId>
-                    <version>${maven-release-plugin.version}</version>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>${maven-install-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-resources-plugin</artifactId>
-                    <version>${maven-resources-plugin.version}</version>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>${maven-deploy-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-gpg-plugin</artifactId>
-                    <version>${maven-gpg.version}</version>
+                    <version>${maven-gpg-plugin.version}</version>
                     <executions>
                         <execution>
                             <id>sign-artifacts</id>
@@ -175,10 +126,16 @@
                         <waitUntil>published</waitUntil>
                     </configuration>
                 </plugin>
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>${sonar-maven-plugin.version}</version>
+                </plugin>
             </plugins>
         </pluginManagement>
     </build>
     <profiles>
+        <!-- Publishing to the Sonatype Central portal (releases) and to its snapshot repository, signed with GPG. -->
         <profile>
             <id>sign</id>
             <build>
@@ -194,6 +151,7 @@
                 </plugins>
             </build>
         </profile>
+        <!-- SonarCloud analysis: mvn verify sonar:sonar -Psonar. -->
         <profile>
             <id>sonar</id>
             <build>
@@ -201,7 +159,6 @@
                     <plugin>
                         <groupId>org.sonarsource.scanner.maven</groupId>
                         <artifactId>sonar-maven-plugin</artifactId>
-                        <version>${sonar-maven-plugin.version}</version>
                     </plugin>
                 </plugins>
             </build>

@@ -45,56 +45,11 @@
     </pluginExecution>
     <pluginExecution>
       <pluginExecutionFilter>
-        <groupId>org.eclipse.tycho</groupId>
-        <artifactId>tycho-packaging-plugin</artifactId>
-        <versionRange>[1.0,)</versionRange>
-        <goals>
-          <goal>package</goal>
-          <goal>package-plugin</goal>
-          <goal>default-package-plugin</goal>
-          <goal>build-qualifier-aggregator</goal>
-          <goal>validate-version</goal>
-          <goal>build-qualifier</goal>
-          <goal>validate-id</goal>
-        </goals>
-      </pluginExecutionFilter>
-      <action>
-        <execute />
-      </action>
-    </pluginExecution>
-    <pluginExecution>
-      <pluginExecutionFilter>
-        <groupId>org.eclipse.tycho</groupId>
-        <artifactId>tycho-bnd-plugin</artifactId>
-        <versionRange>[4.0.0,)</versionRange>
-        <goals>
-          <goal>process</goal>
-        </goals>
-      </pluginExecutionFilter>
-      <action>
-        <ignore />
-      </action>
-    </pluginExecution>
-    <pluginExecution>
-      <pluginExecutionFilter>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>aspectj-maven-plugin</artifactId>
         <versionRange>1.15.0</versionRange>
         <goals>
           <goal>test-compile</goal>
-        </goals>
-      </pluginExecutionFilter>
-      <action>
-        <ignore />
-      </action>
-    </pluginExecution>
-    <pluginExecution>
-      <pluginExecutionFilter>
-        <groupId></groupId>
-        <artifactId></artifactId>
-        <versionRange></versionRange>
-        <goals>
-          <goal></goal>
         </goals>
       </pluginExecutionFilter>
       <action>
