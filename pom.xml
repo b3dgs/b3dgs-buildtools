@@ -152,7 +152,8 @@
                 </plugins>
             </build>
         </profile>
-        <!-- SonarCloud analysis: mvn verify sonar:sonar -Psonar. -->
+        <!-- SonarCloud analysis: mvn verify sonar:sonar -Psonar, the token given by the SONAR_TOKEN variable (never
+             -Dsonar.token: the process list and the error messages would show it). -->
         <profile>
             <id>sonar</id>
             <build>
