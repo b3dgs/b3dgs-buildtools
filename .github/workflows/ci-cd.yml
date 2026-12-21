@@ -78,7 +78,7 @@ jobs:
               "sonar:sonar",
               "-B",
               "-P",
-             "sonar",
+              "sonar",
               "-Dsonar.host.url=https://sonarcloud.io",
               "-Dsonar.organization=b3dgs",
               "-Dsonar.projectKey=b3dgs_b3dgs-buildtools"
