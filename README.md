@@ -1,5 +1,11 @@
 # B3DGS Build Tools
-[![Build](https://github.com/b3dgs/b3dgs-buildtools/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/b3dgs/b3dgs-buildtools/actions/workflows/ci-cd.yml) [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=b3dgs_b3dgs-buildtools&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=b3dgs_b3dgs-buildtools) [![Maven Central](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-buildtools/badge.svg)](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-buildtools) [![Dev](https://img.shields.io/badge/dev-v3.0.0%20SNAPSHOT-yellow.svg)](https://github.com/b3dgs/b3dgs-buildtools/milestone/1) [![License](https://img.shields.io/github/license/b3dgs/b3dgs-buildtools)](/LICENSE)
+
+[![Build](https://img.shields.io/github/actions/workflow/status/b3dgs/b3dgs-buildtools/ci-cd.yml?branch=main&label=build&logo=github)](https://github.com/b3dgs/b3dgs-buildtools/actions/workflows/ci-cd.yml?query=branch%3Amain)
+[![Version](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fb3dgs%2Fb3dgs-buildtools%2Fmain%2Fpom.xml&query=%2F*%5Blocal-name%28%29%3D%27project%27%5D%2F*%5Blocal-name%28%29%3D%27version%27%5D&label=version&color=yellow)](https://github.com/b3dgs/b3dgs-buildtools/releases)
+[![Maven Central](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-buildtools/badge.svg)](https://maven-badges.sml.io/maven-central/com.b3dgs/b3dgs-buildtools)
+[![License](https://img.shields.io/github/license/b3dgs/b3dgs-buildtools)](LICENSE)
+
+[![Quality gate](https://img.shields.io/sonar/quality_gate/b3dgs_b3dgs-buildtools?server=https%3A%2F%2Fsonarcloud.io&logo=sonarqubecloud)](https://sonarcloud.io/summary/overall?id=b3dgs_b3dgs-buildtools)
 
 Build configuration files shared by the B3DGS Java projects, packaged as a JAR of resources.
 
